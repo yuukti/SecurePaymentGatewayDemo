@@ -1,0 +1,10 @@
+# Local Development Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SWAGGER_ENABLED: "true"
+      # Set LAB_VULNERABLE_MODE=true in .env to demonstrate isolated /api/lab-vulnerable/** locally
+      LAB_VULNERABLE_MODE: ${LAB_VULNERABLE_MODE:-false}
+      LOGGING_LEVEL_COM_SECUREPAY: DEBUG

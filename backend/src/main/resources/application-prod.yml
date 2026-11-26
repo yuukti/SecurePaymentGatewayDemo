@@ -1,0 +1,18 @@
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+
+securepay:
+  security:
+    cookie-secure: true
+  lab:
+    vulnerable-mode: false
+  seed:
+    demo-accounts-enabled: false
+
+logging:
+  level:
+    com.securepay.lab: INFO
+    org.springframework.security: WARN

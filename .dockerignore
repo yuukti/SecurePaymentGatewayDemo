@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+docker/nginx/certs/*.key
+docker/nginx/certs/*.pem
+node_modules
+dist
+target
+backups
+automation
+security-tests
+documentation
+*.md
+.DS_Store

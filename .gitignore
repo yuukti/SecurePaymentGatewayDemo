@@ -1,0 +1,42 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+docker/nginx/certs/*.pem
+docker/nginx/certs/*.key
+docker/nginx/certs/*.crt
+!docker/nginx/certs/.gitkeep
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Vite / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+
+# Automation & Reports
+automation/playwright/test-results/
+automation/playwright/playwright-report/
+automation/selenium/__pycache__/
+automation/selenium/.venv/
+automation/selenium/screenshots/
+automation/postman/reports/
+security-tests/*/reports/
+backups/
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.iml

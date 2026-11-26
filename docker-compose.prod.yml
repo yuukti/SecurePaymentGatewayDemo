@@ -1,0 +1,32 @@
+# Production Hardened Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  postgres:
+    # Strictly internal; never publish 5432 to host
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SWAGGER_ENABLED: "false"
+      LAB_VULNERABLE_MODE: "false"
+      AUTH_COOKIE_SECURE: "true"
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=128M,mode=1777
+
+  frontend:
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32M
+      - /var/cache/nginx:size=32M
+
+  nginx:
+    security_opt:
+      - no-new-privileges:true

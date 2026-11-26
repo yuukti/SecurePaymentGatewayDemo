@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: securepay-integrity-lab
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/securepay_lab}
+    username: ${SPRING_DATASOURCE_USERNAME:securepay_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:ChangeMe_StrongDbPass_2026!}
+    hikari:
+      maximum-pool-size: 25
+      minimum-idle: 5
+      connection-timeout: 15000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+
+server:
+  port: 8080
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: securepay-integrity-lab
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    persist-authorization: true
+    try-it-out-enabled: true
+
+securepay:
+  jwt:
+    issuer: ${JWT_ISSUER:securepay-integrity-lab}
+    audience: ${JWT_AUDIENCE:securepay-api}
+    access-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:900}
+    refresh-expiration-seconds: ${JWT_REFRESH_EXPIRATION_SECONDS:604800}
+    private-key-path: ${JWT_PRIVATE_KEY_PATH:}
+    public-key-path: ${JWT_PUBLIC_KEY_PATH:}
+  security:
+    cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:https://localhost,https://127.0.0.1,http://localhost:5173}
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}
+    max-failed-logins: 5
+    lockout-minutes: 15
+    rate-limit-login-per-minute: 20
+    rate-limit-api-per-minute: 300
+  payment:
+    provider: ${PAYMENT_PROVIDER:MOCK}
+    mock-webhook-secret: ${MOCK_GATEWAY_WEBHOOK_SECRET:ChangeMe_MockWebhookSecret_2026!}
+    razorpay-key-id: ${RAZORPAY_KEY_ID:}
+    razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  lab:
+    vulnerable-mode: ${LAB_VULNERABLE_MODE:false}
+  seed:
+    demo-accounts-enabled: true

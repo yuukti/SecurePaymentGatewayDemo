@@ -13,6 +13,11 @@
 
 ### 2. Mermaid Entity-Relationship Diagram
 
+![PostgreSQL 17 Entity-Relationship Diagram](../../Docs/diagrams/svg/database-er-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 erDiagram
     users ||--o{ user_roles : has
@@ -288,6 +293,8 @@ erDiagram
         timestamptz created_at
     }
 ```
+
+</details>
 
 ### 3. Indexing & Integrity Constraints
 - Unique constraints on `users(email)`, `users(user_code)`, `products(product_code)`, `orders(order_reference)`, `payments(payment_reference)`, `payments(idempotency_key)`, `idempotency_records(idempotency_key)`.

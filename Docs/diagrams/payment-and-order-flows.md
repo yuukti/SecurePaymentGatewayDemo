@@ -3,6 +3,11 @@
 
 ### 1. Server-Authoritative Order & Payment Verification Flow (With Tamper Defense)
 
+![Server-Authoritative Order & Payment Verification Flow](svg/payment-order-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -49,7 +54,14 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 ### 2. Payment State Machine
+
+![Payment State Machine](svg/payment-order-2.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -62,7 +74,14 @@ stateDiagram-v2
     FAILED --> [*]
 ```
 
+</details>
+
 ### 3. Separate Refund Workflow State Machine
+
+![Refund Workflow State Machine](svg/payment-order-3.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -73,7 +92,14 @@ stateDiagram-v2
     PROCESSED --> [*]
 ```
 
+</details>
+
 ### 4. Authenticated Webhook Verification Sequence
+
+![Authenticated Webhook Verification Sequence](svg/payment-order-4.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 sequenceDiagram
@@ -98,3 +124,5 @@ sequenceDiagram
         end
     end
 ```
+
+</details>

@@ -6,6 +6,11 @@
 
 ### 2. System Architecture Diagram
 
+![High-Level System Architecture](../../Docs/diagrams/svg/system-architecture-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 flowchart TB
     Client["Browser / Postman / Swagger / ZAP / Selenium / Playwright"]
@@ -43,6 +48,8 @@ flowchart TB
     Prom -->|"Internal Scrape"| API
     Graf --> Prom
 ```
+
+</details>
 
 ### 3. Architectural Principles
 1. **Modular Monolith**: Clean package-by-feature boundaries (`auth`, `user`, `product`, `order`, `payment`, `lab`, `dpdp`, `audit`, `security`, `vulnerable`) without unnecessary microservices or Kafka overhead.

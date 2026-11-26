@@ -3,6 +3,11 @@
 
 ### 1. DPDP Data Principal Erasure Workflow With Statutory Financial Retention Hold
 
+![DPDP Data Principal Erasure Workflow With Statutory Financial Retention Hold](svg/dpdp-devsecops-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 flowchart TD
     Submit["Data Principal Submits Request<br/>POST /api/v1/dpdp/requests (DATA_ERASURE)"] --> HasFinancial{"Customer has Financial<br/>Orders / GST Invoices?"}
@@ -17,7 +22,14 @@ flowchart TD
     Complete --> AuditLog
 ```
 
+</details>
+
 ### 2. DevSecOps CI/CD & VAPT Security Gate Pipeline
+
+![DevSecOps CI/CD & VAPT Security Gate Pipeline](svg/dpdp-devsecops-2.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 flowchart LR
@@ -31,3 +43,5 @@ flowchart LR
     Trivy --> ComposeTest["Docker Compose Integration<br/>verify-tls.sh (TLS 1.3) + Newman (14 Folders)"]
     ComposeTest --> Artifacts["Publish SARIF, Surefire &<br/>Newman Reports"]
 ```
+
+</details>

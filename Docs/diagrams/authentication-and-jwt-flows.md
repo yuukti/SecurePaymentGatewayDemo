@@ -3,6 +3,11 @@
 
 ### 1. Login, Lockout & RS256 Token Issuance Sequence
 
+![Login, Lockout & RS256 Token Issuance Sequence](svg/auth-jwt-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -33,7 +38,14 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 ### 2. Refresh Token Rotation & Theft Reuse-Detection Sequence
+
+![Refresh Token Rotation & Theft Reuse-Detection Sequence](svg/auth-jwt-2.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 sequenceDiagram
@@ -56,7 +68,14 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 ### 3. Logout & Immediate JWT Revocation Flow
+
+![Logout & Immediate JWT Revocation Flow](svg/auth-jwt-3.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 sequenceDiagram
@@ -76,3 +95,5 @@ sequenceDiagram
     Filter->>Blacklist: isRevoked(jti) == true
     Filter-->>User: 401 Unauthorized (JWT_INVALID + SEC Event)
 ```
+
+</details>

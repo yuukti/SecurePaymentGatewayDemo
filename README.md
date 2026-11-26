@@ -29,6 +29,11 @@
 
 ## Architecture Overview
 
+![SecurePay Integrity Lab Architecture Overview](Docs/diagrams/svg/readme-architecture-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 flowchart TB
     Client["Browser / DevTools / Postman / Swagger / Burp / ZAP"]
@@ -50,6 +55,8 @@ flowchart TB
     API --> GW
     Mon --> API
 ```
+
+</details>
 
 > Explore all **12+ architecture, sequence, state machine, ER, DPDP, and CI/CD diagrams** in **[Docs/README.md](Docs/README.md)**.
 

@@ -3,6 +3,11 @@
 
 ### 1. All 8 Attack Scenarios vs. Server-Side Defenses
 
+![All 8 Attack Scenarios vs Server-Side Defenses](svg/security-lab-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 flowchart LR
     subgraph Attacks["Client-Side Tampering Attacks (DevTools / Burp / Postman)"]
@@ -37,7 +42,14 @@ flowchart LR
     T8 --> D8
 ```
 
+</details>
+
 ### 2. Dual-Environment Isolation & Production Safety Guard
+
+![Dual-Environment Isolation & Production Safety Guard](svg/security-lab-2.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 flowchart TD
@@ -48,3 +60,5 @@ flowchart TD
     ProfCheck -->|"NO (Local dev only)"| Dual["Environment A (/api/v1/**) + Isolated Environment B (/api/lab-vulnerable/**)"]
     Dual --> Synthetic["Synthetic In-Memory Store Only<br/>Zero Real DB / Zero Real Gateway Keys<br/>Warning Banner Displayed"]
 ```
+
+</details>

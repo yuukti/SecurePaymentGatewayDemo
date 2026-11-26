@@ -3,6 +3,11 @@
 
 ### 1. High-Level System & Docker Network Architecture
 
+![High-Level System & Docker Network Architecture](svg/system-architecture-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 flowchart TB
     Client["Client Layer: Browser / Chrome DevTools / Postman / Swagger / Burp / ZAP"]
@@ -42,7 +47,14 @@ flowchart TB
     Graf -->|"PromQL"| Prom
 ```
 
+</details>
+
 ### 2. TLS 1.3 Termination & Request Security Pipeline
+
+![TLS 1.3 Termination & Request Security Pipeline](svg/system-architecture-2.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 flowchart LR
@@ -60,7 +72,14 @@ flowchart LR
     Rbac -->|"Authorized"| Controller["Domain Controller & Transactional Service"]
 ```
 
+</details>
+
 ### 3. Container Exposure & Isolation Boundary
+
+![Container Exposure & Isolation Boundary](svg/system-architecture-3.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
 
 ```mermaid
 flowchart LR
@@ -85,3 +104,5 @@ flowchart LR
     NG --> BE2
     BE2 --> PG2
 ```
+
+</details>

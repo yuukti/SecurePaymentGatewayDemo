@@ -1,6 +1,11 @@
 # PostgreSQL 17 Entity-Relationship Diagram (19 Tables)
 ## SecurePay Integrity Lab
 
+![PostgreSQL 17 Entity-Relationship Diagram (19 Tables)](svg/database-er-1.svg)
+
+<details>
+<summary>View Mermaid Source</summary>
+
 ```mermaid
 erDiagram
     users ||--o{ user_roles : has
@@ -276,3 +281,5 @@ erDiagram
         timestamptz created_at
     }
 ```
+
+</details>

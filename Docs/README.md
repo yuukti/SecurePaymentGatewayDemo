@@ -3,6 +3,8 @@
 Welcome to the central visual architecture, diagrams, and dummy test data reference for **SecurePay Integrity Lab**.
 
 ## Diagrams Catalog (`Docs/diagrams/`)
+> All diagrams are pre-rendered as crisp SVGs (`Docs/diagrams/svg/*.svg`) and embedded directly in each Markdown document so they render immediately in VS Code / IDE Markdown Preview with **zero plugins required**. You can also open **[diagrams-viewer.html](diagrams-viewer.html)** in any browser to view all 15 diagrams on one interactive page.
+
 1. **[System, Network & Docker Deployment Diagrams](diagrams/system-architecture.md)**
    - High-Level System & Modular Monolith Architecture
    - TLS 1.3 Termination & Request Security Filter Pipeline

@@ -83,7 +83,7 @@ sequenceDiagram
     participant Audit as AuditService
     participant DB as PostgreSQL 17
 
-    Provider->>API: POST /api/v1/payments/webhook/{provider}\nHeader: X-Webhook-Signature
+    Provider->>API: POST /api/v1/payments/webhook/{provider}<br/>Header: X-Webhook-Signature
     API->>API: Constant-time HMAC-SHA256(rawBody, webhookSecret)
     alt Invalid Signature
         API->>Audit: Record WEBHOOK_SIGNATURE_INVALID (CRITICAL)

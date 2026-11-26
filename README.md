@@ -32,13 +32,13 @@
 ```mermaid
 flowchart TB
     Client["Browser / DevTools / Postman / Swagger / Burp / ZAP"]
-    Nginx["Nginx Reverse Proxy\nPort 80 -> 301 HTTPS | Port 443 TLS 1.3 Strict"]
+    Nginx["Nginx Reverse Proxy<br/>Port 80 -> 301 HTTPS | Port 443 TLS 1.3 Strict"]
 
     subgraph Net["Internal Docker Network (securepay-internal)"]
-        FE["React 18 + TypeScript + MUI\nUnprivileged Nginx (:8081)"]
-        API["Spring Boot 3.4 API (Java 21 :8080)\nAuth | Users | Products | Orders | Payments | Lab | DPDP | Audit"]
-        DB[("PostgreSQL 17 (:5432 Internal Only)\n19 Flyway-Managed Tables")]
-        Mon["Prometheus (:9090) & Grafana (:3000)\nOptional Monitoring Profile"]
+        FE["React 18 + TypeScript + MUI<br/>Unprivileged Nginx (:8081)"]
+        API["Spring Boot 3.4 API (Java 21 :8080)<br/>Auth | Users | Products | Orders | Payments | Lab | DPDP | Audit"]
+        DB[("PostgreSQL 17 (:5432 Internal Only)<br/>19 Flyway-Managed Tables")]
+        Mon["Prometheus (:9090) & Grafana (:3000)<br/>Optional Monitoring Profile"]
     end
 
     GW["Mock Payment Provider (Default) / Razorpay Sandbox (Optional)"]

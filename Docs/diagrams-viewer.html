@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePay Integrity Lab — Interactive Diagrams Viewer</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #09284b; color: #fff; padding: 20px 32px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
+    nav { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+    nav a { text-decoration: none; color: #0f3d6e; font-weight: 600; font-size: 0.85rem; padding: 6px 12px; border-radius: 6px; background: #e2e8f0; }
+    nav a:hover { background: #cbd5e1; }
+    main { max-width: 1280px; margin: 24px auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 28px; }
+    section { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; box-shadow: 0 2px 6px rgba(15,23,42,0.05); }
+    section h2 { margin-top: 0; font-size: 1.15rem; color: #0f3d6e; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .diagram-frame { overflow-x: auto; text-align: center; padding: 12px 0; }
+    .diagram-frame img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SecurePay Integrity Lab — Architecture &amp; Security Diagrams</h1>
+    <p>Offline-ready SVG diagrams — no IDE plugin or internet connection required.</p>
+  </header>
+  <nav aria-label="Diagram sections">
+    <a href="#sys1">System Architecture</a>
+    <a href="#sys2">TLS 1.3 Pipeline</a>
+    <a href="#sys3">Container Isolation</a>
+    <a href="#auth1">RS256 Login</a>
+    <a href="#auth2">Refresh Rotation</a>
+    <a href="#auth3">Logout Revocation</a>
+    <a href="#pay1">Payment Integrity</a>
+    <a href="#pay2">Payment States</a>
+    <a href="#pay3">Refund States</a>
+    <a href="#pay4">Webhook HMAC</a>
+    <a href="#lab1">8 Attack/Defense Flows</a>
+    <a href="#lab2">Env A/B Guard</a>
+    <a href="#er">Database ER (19 Tables)</a>
+    <a href="#dpdp">DPDP Erasure Hold</a>
+    <a href="#cicd">DevSecOps CI/CD</a>
+  </nav>
+  <main>
+    <section id="sys1"><h2>1. High-Level System &amp; Docker Network Architecture</h2><div class="diagram-frame"><img src="diagrams/svg/system-architecture-1.svg" alt="High-Level System Architecture" /></div></section>
+    <section id="sys2"><h2>2. TLS 1.3 Termination &amp; Request Security Pipeline</h2><div class="diagram-frame"><img src="diagrams/svg/system-architecture-2.svg" alt="TLS 1.3 Pipeline" /></div></section>
+    <section id="sys3"><h2>3. Container Exposure &amp; Private Network Isolation</h2><div class="diagram-frame"><img src="diagrams/svg/system-architecture-3.svg" alt="Container Exposure and Isolation" /></div></section>
+    <section id="auth1"><h2>4. Login, Lockout &amp; RS256 Token Issuance</h2><div class="diagram-frame"><img src="diagrams/svg/auth-jwt-1.svg" alt="Login and RS256 Issuance" /></div></section>
+    <section id="auth2"><h2>5. Refresh Token Rotation &amp; Family Reuse Detection</h2><div class="diagram-frame"><img src="diagrams/svg/auth-jwt-2.svg" alt="Refresh Token Rotation" /></div></section>
+    <section id="auth3"><h2>6. Logout &amp; Immediate JTI Revocation</h2><div class="diagram-frame"><img src="diagrams/svg/auth-jwt-3.svg" alt="Logout JTI Revocation" /></div></section>
+    <section id="pay1"><h2>7. Server-Authoritative Order &amp; Payment Verification (Tamper Defense)</h2><div class="diagram-frame"><img src="diagrams/svg/payment-order-1.svg" alt="Order and Payment Integrity Flow" /></div></section>
+    <section id="pay2"><h2>8. Payment Lifecycle State Machine</h2><div class="diagram-frame"><img src="diagrams/svg/payment-order-2.svg" alt="Payment State Machine" /></div></section>
+    <section id="pay3"><h2>9. Refund Workflow State Machine</h2><div class="diagram-frame"><img src="diagrams/svg/payment-order-3.svg" alt="Refund State Machine" /></div></section>
+    <section id="pay4"><h2>10. Authenticated Webhook HMAC Verification</h2><div class="diagram-frame"><img src="diagrams/svg/payment-order-4.svg" alt="Webhook HMAC Flow" /></div></section>
+    <section id="lab1"><h2>11. Security Lab — 8 Attack Scenarios vs. Backend Defenses</h2><div class="diagram-frame"><img src="diagrams/svg/security-lab-1.svg" alt="8 Security Lab Scenarios" /></div></section>
+    <section id="lab2"><h2>12. Dual-Environment Isolation &amp; Production Safety Guard</h2><div class="diagram-frame"><img src="diagrams/svg/security-lab-2.svg" alt="Dual Environment Safety Guard" /></div></section>
+    <section id="er"><h2>13. PostgreSQL 17 Entity-Relationship Diagram (19 Tables)</h2><div class="diagram-frame"><img src="diagrams/svg/database-er-1.svg" alt="PostgreSQL 17 ER Diagram" /></div></section>
+    <section id="dpdp"><h2>14. India DPDP Act 2023 Erasure Workflow With Statutory Retention Hold</h2><div class="diagram-frame"><img src="diagrams/svg/dpdp-devsecops-1.svg" alt="DPDP Erasure Workflow" /></div></section>
+    <section id="cicd"><h2>15. DevSecOps CI/CD &amp; VAPT Security Gate Pipeline</h2><div class="diagram-frame"><img src="diagrams/svg/dpdp-devsecops-2.svg" alt="DevSecOps CI/CD Pipeline" /></div></section>
+  </main>
+</body>
+</html>

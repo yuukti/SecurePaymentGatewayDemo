@@ -6,30 +6,30 @@
 ```mermaid
 flowchart TB
     Client["Client Layer: Browser / Chrome DevTools / Postman / Swagger / Burp / ZAP"]
-    Nginx["Nginx Reverse Proxy\nPorts 80 (301 Redirect) & 443 (TLS 1.3 Strict)"]
+    Nginx["Nginx Reverse Proxy<br/>Ports 80 (301 Redirect) & 443 (TLS 1.3 Strict)"]
 
     subgraph DockerNet["Internal Docker Bridge Network (securepay-internal)"]
-        FE["React 18 + TypeScript + MUI\nStatic SPA on Unprivileged Nginx (:8081)"]
-        API["Spring Boot 3.4 Modular Monolith\nJava 21 LTS (:8080)"]
+        FE["React 18 + TypeScript + MUI<br/>Static SPA on Unprivileged Nginx (:8081)"]
+        API["Spring Boot 3.4 Modular Monolith<br/>Java 21 LTS (:8080)"]
 
         subgraph DomainModules["Backend Domain Modules"]
-            Auth["Auth & RS256 JWT\nRotation, Revocation, Lockout"]
-            Users["User & Customer Mgmt\nRBAC & Mass-Assignment Guard"]
-            Catalog["Products & Pricing\nBigDecimal + Pricing History"]
-            Orders["Order Engine\nImmutable GST Snapshots"]
-            Payments["Payment Engine\nIdempotency, HMAC, Webhooks, Refunds"]
-            Lab["Security Attack & Defense Lab\n8 Scenarios + Gated Vulnerable Lab"]
-            DPDP["DPDP Privacy & Consent\nConsent, Export, Erasure Hold"]
-            Audit["Audit & Security Telemetry\nSanitized Logs + Correlation IDs"]
+            Auth["Auth & RS256 JWT<br/>Rotation, Revocation, Lockout"]
+            Users["User & Customer Mgmt<br/>RBAC & Mass-Assignment Guard"]
+            Catalog["Products & Pricing<br/>BigDecimal + Pricing History"]
+            Orders["Order Engine<br/>Immutable GST Snapshots"]
+            Payments["Payment Engine<br/>Idempotency, HMAC, Webhooks, Refunds"]
+            Lab["Security Attack & Defense Lab<br/>8 Scenarios + Gated Vulnerable Lab"]
+            DPDP["DPDP Privacy & Consent<br/>Consent, Export, Erasure Hold"]
+            Audit["Audit & Security Telemetry<br/>Sanitized Logs + Correlation IDs"]
         end
 
-        DB[("PostgreSQL 17\nInternal Port :5432 Only\nFlyway Managed (19 Tables)")]
-        Prom["Prometheus (:9090)\nOptional Monitoring Profile"]
-        Graf["Grafana (:3000)\nSecurity & Health Dashboards"]
+        DB[("PostgreSQL 17<br/>Internal Port :5432 Only<br/>Flyway Managed (19 Tables)")]
+        Prom["Prometheus (:9090)<br/>Optional Monitoring Profile"]
+        Graf["Grafana (:3000)<br/>Security & Health Dashboards"]
     end
 
-    MockGW["Mock Payment Provider\n(Deterministic HMAC-SHA256)"]
-    Razorpay["Razorpay Sandbox\n(Optional Real Gateway)"]
+    MockGW["Mock Payment Provider<br/>(Deterministic HMAC-SHA256)"]
+    Razorpay["Razorpay Sandbox<br/>(Optional Real Gateway)"]
 
     Client -->|"HTTPS (TLS 1.3 Only)"| Nginx
     Nginx -->|"Static Assets & SPA Routes"| FE
@@ -53,7 +53,7 @@ flowchart LR
     TlsCheck -->|"TLS 1.3 (0-RTT Early Data OFF)"| SecHeaders["Inject HSTS, CSP, X-Frame-Options, nosniff"]
     SecHeaders --> CorrFilter["CorrelationIdFilter (X-Correlation-ID)"]
     CorrFilter --> RateFilter["RateLimitingFilter (429 on Flood)"]
-    RateFilter --> JwtFilter["JwtAuthenticationFilter\nRS256 Verify + JTI Blacklist + CSRF Check"]
+    RateFilter --> JwtFilter["JwtAuthenticationFilter<br/>RS256 Verify + JTI Blacklist + CSRF Check"]
     JwtFilter -->|"Invalid / Tampered / Revoked"| Unauth["401 Unauthorized + SEC Event"]
     JwtFilter -->|"Valid Principal"| Rbac["Spring Security RBAC & Method Security"]
     Rbac -->|"Insufficient Role / IDOR"| Forbidden["403 Forbidden + SEC Event"]
@@ -70,13 +70,13 @@ flowchart LR
     end
 
     subgraph DMZ["Edge Container"]
-        NG["securepay-nginx\n(Only Exposed Service)"]
+        NG["securepay-nginx<br/>(Only Exposed Service)"]
     end
 
     subgraph Private["Private Internal Network (No Host Ports)"]
-        FE2["securepay-frontend :8081\nNon-root UID 101"]
-        BE2["securepay-backend :8080\nNon-root UID 1001"]
-        PG2[("securepay-postgres :5432\nNamed Volume: securepay_postgres_data")]
+        FE2["securepay-frontend :8081<br/>Non-root UID 101"]
+        BE2["securepay-backend :8080<br/>Non-root UID 1001"]
+        PG2[("securepay-postgres :5432<br/>Named Volume: securepay_postgres_data")]
     end
 
     P80 --> NG

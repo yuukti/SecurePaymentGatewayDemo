@@ -1,0 +1,508 @@
+{
+  "info": {
+    "name": "SecurePay Integrity Lab API & Security Test Suite",
+    "description": "Complete 14-folder positive & negative API security test collection. Never contains production credentials.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Authentication",
+      "item": [
+        {
+          "name": "Login as Customer (CUST-1001)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                "const json = pm.response.json();",
+                "pm.test('RS256 accessToken issued', () => pm.expect(json.accessToken).to.be.a('string'));",
+                "pm.environment.set('accessToken', json.accessToken);",
+                "pm.environment.set('refreshToken', json.refreshToken);",
+                "pm.environment.set('customerId', json.user.userCode);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"customer@securepay.demo\",\"password\":\"Customer@12345\"}" },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login as Admin (ADMIN-1001)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                "pm.environment.set('adminToken', pm.response.json().accessToken);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@securepay.demo\",\"password\":\"Admin@12345\"}" },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login as Customer 2 (CUST-1002 for IDOR tests)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                "pm.environment.set('customer2Token', pm.response.json().accessToken);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"customer2@securepay.demo\",\"password\":\"Customer@12345\"}" },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Get Authenticated Session (/auth/me)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('User code matches CUST-1001', () => pm.expect(pm.response.json().userCode).to.eql('CUST-1001'));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Customer APIs",
+      "item": [
+        {
+          "name": "Get Own Profile",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/customers/me"
+          }
+        },
+        {
+          "name": "Get Customer Dashboard",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/customers/me/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Administrator APIs",
+      "item": [
+        {
+          "name": "Get Admin Dashboard (Admin Token)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/dashboard"
+          }
+        },
+        {
+          "name": "List Users (Admin Token)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Product and Pricing APIs",
+      "item": [
+        {
+          "name": "List Active Products",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('At least 4 seeded products', () => pm.expect(pm.response.json().length).to.be.at.least(4));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Order Management",
+      "item": [
+        {
+          "name": "Create Premium Service Order (₹1,500 + 18% GST = ₹1,770)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+                "const json = pm.response.json();",
+                "pm.test('Authoritative total is 1770', () => pm.expect(json.order.totalAmount).to.eql(1770));",
+                "pm.environment.set('orderId', json.order.orderReference);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"productId\":\"{{productId}}\",\"quantity\":1}" },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Payment Processing",
+      "item": [
+        {
+          "name": "Initiate Payment (Authoritative Backend Amount)",
+          "event": [{
+            "listen": "prerequest",
+            "script": { "exec": ["pm.environment.set('idempotencyKey', 'pm-' + Date.now());"], "type": "text/javascript" }
+          }, {
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+                "const p = pm.response.json().payment;",
+                "pm.test('Amount equals 1770', () => pm.expect(p.authoritativeAmount).to.eql(1770));",
+                "pm.environment.set('paymentId', p.paymentReference);",
+                "pm.environment.set('gatewayOrderId', p.gatewayOrderId);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"orderReference\":\"{{orderId}}\"}" },
+            "url": "{{baseUrl}}/api/v1/payments/initiate"
+          }
+        },
+        {
+          "name": "Mock Provider Authorization (Get Signed HMAC)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "const j = pm.response.json();",
+                "pm.environment.set('gatewayPaymentId', j.gatewayPaymentId);",
+                "pm.environment.set('gatewaySignature', j.signature);"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/payments/{{paymentId}}/mock-authorize"
+          }
+        },
+        {
+          "name": "Verify Payment with Trusted Provider HMAC",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('Payment status SUCCESS', () => pm.expect(pm.response.json().status).to.eql('SUCCESS'));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"paymentReference\":\"{{paymentId}}\",\"gatewayOrderId\":\"{{gatewayOrderId}}\",\"gatewayPaymentId\":\"{{gatewayPaymentId}}\",\"gatewaySignature\":\"{{gatewaySignature}}\"}" },
+            "url": "{{baseUrl}}/api/v1/payments/verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Payment Tampering Tests",
+      "item": [
+        {
+          "name": "Negative Test: Tamper Order & Payment Amount to ₹1",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Order created with authoritative ₹1,770 despite tampered ₹1', () => {",
+                "  pm.response.to.have.status(201);",
+                "  pm.expect(pm.response.json().order.totalAmount).to.eql(1770);",
+                "  pm.expect(pm.response.json().tamperingDetected).to.eql(true);",
+                "});"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"productId\":\"{{productId}}\",\"quantity\":1,\"amount\":1.00}" },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Negative Test: Spoof Payment status=SUCCESS without HMAC Signature",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Untrusted client status rejected (422)', () => {",
+                "  pm.expect(pm.response.code).to.be.oneOf([422, 400]);",
+                "});"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"paymentReference\":\"{{paymentId}}\",\"gatewayOrderId\":\"{{gatewayOrderId}}\",\"status\":\"SUCCESS\",\"gatewaySignature\":\"\"}" },
+            "url": "{{baseUrl}}/api/v1/payments/verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - JWT Manipulation Tests",
+      "item": [
+        {
+          "name": "Negative Test: Tampered RS256 JWT Signature Rejected (401)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Tampered JWT rejected with HTTP 401', () => pm.response.to.have.status(401));",
+                "pm.test('Security event generated', () => pm.expect(pm.response.json().securityEventId).to.be.a('string'));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJjdXN0Iiwicm9sZXMiOlsiQURNSU4iXX0.INVALID_SIGNATURE" }],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Authorization Tests",
+      "item": [
+        {
+          "name": "Negative Test: Customer Accessing Admin Dashboard Rejected (403)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 403 Forbidden', () => pm.response.to.have.status(403));",
+                "pm.test('Security event logged', () => pm.expect(pm.response.json().securityEventId).to.be.a('string'));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/dashboard"
+          }
+        },
+        {
+          "name": "Negative Test: Mass Assignment Role Escalation Rejected (403)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["pm.test('HTTP 403 Forbidden on role escalation', () => pm.response.to.have.status(403));"],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"fullName\":\"Escalation Attempt\",\"role\":\"ADMIN\"}" },
+            "url": "{{baseUrl}}/api/v1/customers/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - IDOR Tests",
+      "item": [
+        {
+          "name": "Negative Test: CUST-1001 Accessing CUST-1002 Profile Rejected (403)",
+          "event": [{
+            "listen": "test",
+            "script": { "exec": ["pm.test('Cross-customer IDOR blocked (403)', () => pm.response.to.have.status(403));"], "type": "text/javascript" }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/customers/CUST-1002"
+          }
+        },
+        {
+          "name": "Negative Test: CUST-1002 Accessing CUST-1001 Order Rejected (403)",
+          "event": [{
+            "listen": "test",
+            "script": { "exec": ["pm.test('Order IDOR blocked (403)', () => pm.response.to.have.status(403));"], "type": "text/javascript" }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer2Token}}" }],
+            "url": "{{baseUrl}}/api/v1/orders/{{orderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Replay Attack Tests",
+      "item": [
+        {
+          "name": "Replay Same Idempotency-Key Returns Existing Payment Without Duplicate",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200 idempotent replay', () => pm.response.to.have.status(200));",
+                "pm.test('idempotentReplay is true', () => pm.expect(pm.response.json().idempotentReplay).to.eql(true));",
+                "pm.test('Original payment reference retained', () => pm.expect(pm.response.json().payment.paymentReference).to.eql(pm.environment.get('paymentId')));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"orderReference\":\"{{orderId}}\"}" },
+            "url": "{{baseUrl}}/api/v1/payments/initiate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - DPDP and Consent APIs",
+      "item": [
+        {
+          "name": "Get Privacy Dashboard",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/dpdp/dashboard"
+          }
+        },
+        {
+          "name": "Export Personal Data",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/dpdp/personal-data/export"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 - Audit and Security Events",
+      "item": [
+        {
+          "name": "List Detected Security Events (Admin)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                "pm.test('Tampering/IDOR events recorded', () => pm.expect(pm.response.json().content.length).to.be.greaterThan(0));"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/v1/audit/security-events"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 - Vulnerable Lab (Local Only)",
+      "item": [
+        {
+          "name": "Verify Vulnerable Lab Disabled by Default (Expect 404 unless LAB_VULNERABLE_MODE=true)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["pm.test('Disabled by default (404) or explicitly enabled in local dev (200)', () => pm.expect(pm.response.code).to.be.oneOf([404, 200]));"],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/lab-vulnerable/banner"
+          }
+        }
+      ]
+    }
+  ]
+}

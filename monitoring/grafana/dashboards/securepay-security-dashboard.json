@@ -1,0 +1,52 @@
+{
+  "id": null,
+  "uid": "securepay-security-health",
+  "title": "SecurePay Integrity Lab — Security & Health Telemetry",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP Requests Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[1m])) by (status)", "legendFormat": "HTTP {{status}}" }]
+    },
+    {
+      "id": 2,
+      "title": "HTTP P95 Response Time (seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))", "legendFormat": "P95 Latency" }]
+    },
+    {
+      "id": 3,
+      "title": "Detected Security Events by Type",
+      "type": "barchart",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum(securepay_security_events_total) by (type)", "legendFormat": "{{type}}" }]
+    },
+    {
+      "id": 4,
+      "title": "Auth & AuthZ Failures",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "sum(securepay_auth_failures_total)", "legendFormat": "Auth Failures" },
+        { "expr": "sum(securepay_authz_failures_total)", "legendFormat": "AuthZ Failures" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Payments Initiated vs Completed",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 8 },
+      "targets": [
+        { "expr": "sum(securepay_payments_initiated_total)", "legendFormat": "Initiated" },
+        { "expr": "sum(securepay_payments_completed_total{status=\"SUCCESS\"})", "legendFormat": "Success" },
+        { "expr": "sum(securepay_payments_completed_total{status=\"FAILED\"})", "legendFormat": "Failed" }
+      ]
+    }
+  ]
+}

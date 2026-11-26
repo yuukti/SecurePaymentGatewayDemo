@@ -1,0 +1,112 @@
+name: SecurePay DevSecOps CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  backend-build-and-test:
+    name: Backend Build, JUnit 5 & REST Assured
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile & Run JUnit 5 + Spring Security + REST Assured
+        working-directory: backend
+        run: mvn -B verify
+      - name: OWASP Dependency-Check
+        working-directory: backend
+        run: mvn -B org.owasp:dependency-check-maven:check -DnvdApiKey=${{ secrets.NVD_API_KEY }}
+        continue-on-error: ${{ secrets.NVD_API_KEY == '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-test-and-sca-reports
+          path: |
+            backend/target/surefire-reports
+            security-tests/dependency-check/reports
+
+  frontend-build-and-test:
+    name: Frontend Typecheck, Vitest/axe-core & Vite Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: npm ci && npm run typecheck && npm run test && npm run build
+
+  sast-semgrep-and-sonarqube:
+    name: SAST (Semgrep & SonarQube)
+    runs-on: ubuntu-latest
+    needs: [backend-build-and-test, frontend-build-and-test]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Semgrep SAST Gate
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: >-
+            p/java
+            p/typescript
+            p/owasp-top-ten
+            security-tests/semgrep/securepay-rules.yml
+      - name: SonarQube Scan (when SONAR_TOKEN configured)
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  container-build-scan-and-integration:
+    name: Docker Build, Trivy Gate & Compose Integration Tests
+    runs-on: ubuntu-latest
+    needs: [sast-semgrep-and-sonarqube]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Local CI TLS Certificates
+        run: ./docker/scripts/generate-certs.sh
+      - name: Prepare CI .env
+        run: cp .env.example .env
+      - name: Build Docker Images
+        run: docker compose build
+      - name: Trivy Critical/High Container Security Gate
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: securepay-integrity-lab-backend:latest
+          format: sarif
+          output: trivy-backend.sarif
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+      - name: Start Full Stack & Verify TLS 1.3 + Newman
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+          sleep 25
+          ./docker/scripts/verify-tls.sh localhost 443 80
+          npx -y newman run documentation/postman/SecurePay-Integrity-Lab.postman_collection.json \
+            -e documentation/postman/SecurePay-Local.postman_environment.json \
+            --insecure --reporters cli,json --reporter-json-export newman-report.json
+      - name: Teardown Stack
+        if: always()
+        run: docker compose down -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-and-trivy-reports
+          path: |
+            trivy-backend.sarif
+            newman-report.json

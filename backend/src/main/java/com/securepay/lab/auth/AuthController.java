@@ -59,10 +59,9 @@ public class AuthController {
     @PostMapping("/logout")
     @Operation(summary = "Revoke current JWT and refresh token family, clearing session cookies")
     public ResponseEntity<Map<String, String>> logout(@AuthenticationPrincipal AuthenticatedUser principal,
-                                                      @RequestBody(required = false) AuthDtos.RefreshRequest req,
                                                       HttpServletRequest httpReq,
                                                       HttpServletResponse httpRes) {
-        String token = (req != null && req.refreshToken() != null) ? req.refreshToken() : extractCookie(httpReq, REFRESH_COOKIE);
+        String token = extractCookie(httpReq, REFRESH_COOKIE);
         authService.logout(principal, token, httpReq.getRemoteAddr());
         clearAuthCookies(httpRes);
         return ResponseEntity.ok(Map.of("message", "Logged out successfully. Session and tokens revoked."));

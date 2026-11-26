@@ -219,7 +219,7 @@ public class PaymentService {
         return gatewayProvider.simulateMockProviderAuthorization(payment.getGatewayOrderId(), payment.getAuthoritativeAmount());
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = AppExceptions.PaymentVerificationException.class)
     public Payment verifyPayment(AuthenticatedUser principal, PaymentDtos.VerifyPaymentRequest req, String ip) {
         Payment payment = loadOwnedPayment(principal, req.getPaymentReference(), "/api/v1/payments/verify", "POST", ip);
 

@@ -55,7 +55,7 @@ public class AuthService {
         this.properties = properties;
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = {AppExceptions.UnauthorizedException.class, AppExceptions.AccountLockedException.class, AppExceptions.ForbiddenAccessException.class})
     public AuthDtos.AuthResponse login(AuthDtos.LoginRequest req, String ipAddress, String userAgent) {
         String email = req.email().trim().toLowerCase();
         User user = userRepository.findByEmailIgnoreCase(email).orElse(null);
@@ -121,7 +121,7 @@ public class AuthService {
         );
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = AppExceptions.UnauthorizedException.class)
     public AuthDtos.AuthResponse refresh(String rawRefreshToken, String ipAddress) {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) {
             throw new AppExceptions.UnauthorizedException("Refresh token is required.");

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:securepay_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+securepay:
+  security:
+    cookie-secure: false
+    rate-limit-login-per-minute: 500
+    rate-limit-api-per-minute: 5000
+  lab:
+    vulnerable-mode: false
+  seed:
+    demo-accounts-enabled: true

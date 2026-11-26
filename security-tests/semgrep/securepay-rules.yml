@@ -1,0 +1,29 @@
+rules:
+  - id: securepay-no-floating-point-money
+    patterns:
+      - pattern-either:
+          - pattern: double $AMOUNT = ...;
+          - pattern: float $AMOUNT = ...;
+    metavariable-regex:
+      metavariable: $AMOUNT
+      regex: (?i).*(price|amount|gst|total|refund).*
+    message: "Monetary calculations must use BigDecimal / NUMERIC(12,2), never float or double."
+    languages: [java]
+    severity: ERROR
+
+  - id: securepay-no-jwt-alg-none
+    pattern: Jwts.builder().$M(...).compact()
+    pattern-not: Jwts.builder()...signWith(...)...compact()
+    message: "JWT tokens must be cryptographically signed with RS256/ES256; unsigned tokens are forbidden."
+    languages: [java]
+    severity: ERROR
+
+  - id: securepay-no-entity-requestbody
+    pattern: |
+      @RequestBody $ENTITY $VAR
+    metavariable-regex:
+      metavariable: $ENTITY
+      regex: ^(User|Order|Payment|Product|Refund)$
+    message: "Do not deserialize @RequestBody directly into JPA entities; use allowlisted DTOs to prevent mass assignment."
+    languages: [java]
+    severity: ERROR

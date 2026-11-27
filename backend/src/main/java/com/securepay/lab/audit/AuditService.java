@@ -5,12 +5,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.criteria.Predicate;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -83,9 +89,20 @@ public class AuditService {
     @Transactional(readOnly = true)
     public Page<SecurityEvent> searchSecurityEvents(String eventType, String severity, String userCode,
                                                     Instant from, Instant to, Pageable pageable) {
-        return securityEventRepository.search(
-                blankToNull(eventType), blankToNull(severity), blankToNull(userCode), from, to, pageable
-        );
+        String et = blankToNull(eventType);
+        String sev = blankToNull(severity);
+        String uc = blankToNull(userCode);
+        Specification<SecurityEvent> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (et != null) predicates.add(cb.equal(root.get("eventType"), et));
+            if (sev != null) predicates.add(cb.equal(root.get("severity"), sev));
+            if (uc != null) predicates.add(cb.equal(root.get("userCode"), uc));
+            if (from != null) predicates.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
+            if (to != null) predicates.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+        Pageable sorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(Sort.Direction.DESC, "createdAt"));
+        return securityEventRepository.findAll(spec, sorted);
     }
 
     @Transactional(readOnly = true)

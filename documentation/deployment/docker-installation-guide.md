@@ -2,7 +2,7 @@
 ## SecurePay Integrity Lab
 
 ### 1. Prerequisites
-- Docker Engine 24+ / Docker Desktop with Compose v2 (`docker compose version`)
+- Docker Engine 24+ / Docker Desktop **or lightweight Colima** (`brew install colima docker docker-compose && colima start --cpu 4 --memory 4`) with Compose v2 (`docker compose version`)
 - OpenSSL 3+ (and optionally `mkcert` for browser-trusted local TLS certificates)
 
 ### 2. One-Command Startup & Shutdown

@@ -20,7 +20,8 @@ if [[ "$HTTP_STATUS" != "301" ]]; then
 fi
 
 echo "[2/5] Testing TLS 1.3 Handshake (MUST SUCCEED)..."
-if echo | openssl s_client -connect "${HOST}:${HTTPS_PORT}" -tls1_3 -servername "${HOST}" 2>/dev/null | grep -q "TLSv1.3"; then
+TLS13_OUT=$(echo | openssl s_client -connect "${HOST}:${HTTPS_PORT}" -tls1_3 -servername "${HOST}" 2>&1 || true)
+if echo "$TLS13_OUT" | grep -q "TLSv1.3"; then
   echo "  PASS: TLS 1.3 handshake succeeded"
 else
   echo "  FAIL: TLS 1.3 handshake failed" >&2
@@ -28,8 +29,9 @@ else
 fi
 
 echo "[3/5] Testing TLS 1.2 Rejection in Strict Mode (MUST FAIL)..."
-if echo | openssl s_client -connect "${HOST}:${HTTPS_PORT}" -tls1_2 -servername "${HOST}" 2>&1 | grep -Eq "alert protocol version|no protocols available|handshake failure|Cipher is \(NONE\)|wrong version number"; then
-  echo "  PASS: TLS 1.2 was rejected as expected in strict mode"
+TLS12_OUT=$(echo | openssl s_client -connect "${HOST}:${HTTPS_PORT}" -tls1_2 -servername "${HOST}" 2>&1 || true)
+if echo "$TLS12_OUT" | grep -Eq "alert protocol version|no protocols available|handshake failure|Cipher is \(NONE\)|wrong version number"; then
+  echo "  PASS: TLS 1.2 was rejected as expected in strict mode (SSL alert protocol version)"
 else
   echo "  FAIL: TLS 1.2 unexpectedly succeeded in strict mode" >&2
   exit 1

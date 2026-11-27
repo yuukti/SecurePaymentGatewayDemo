@@ -267,7 +267,7 @@
       "name": "07 - Payment Tampering Tests",
       "item": [
         {
-          "name": "Negative Test: Tamper Order & Payment Amount to ₹1",
+          "name": "Negative Test: Tamper Order Amount to ₹1 (Server Enforces ₹1,770)",
           "event": [{
             "listen": "test",
             "script": {
@@ -276,6 +276,7 @@
                 "  pm.response.to.have.status(201);",
                 "  pm.expect(pm.response.json().order.totalAmount).to.eql(1770);",
                 "  pm.expect(pm.response.json().tamperingDetected).to.eql(true);",
+                "  pm.environment.set('tamperOrderId', pm.response.json().order.orderReference);",
                 "});"
               ],
               "type": "text/javascript"
@@ -289,6 +290,39 @@
             ],
             "body": { "mode": "raw", "raw": "{\"productId\":\"{{productId}}\",\"quantity\":1,\"amount\":1.00}" },
             "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Negative Test: Initiate Payment With Tampered Amount ₹1 & Status SUCCESS",
+          "event": [{
+            "listen": "prerequest",
+            "script": { "exec": ["pm.environment.set('tamperIdemKey', 'pm-tamper-' + Date.now());"], "type": "text/javascript" }
+          }, {
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Backend enforced authoritative ₹1,770 and PENDING status', () => {",
+                "  pm.response.to.have.status(201);",
+                "  const json = pm.response.json();",
+                "  pm.expect(json.payment.authoritativeAmount).to.eql(1770);",
+                "  pm.expect(json.payment.status).to.eql('PENDING');",
+                "  pm.expect(json.tamperingDetected).to.eql(true);",
+                "  pm.environment.set('tamperPaymentId', json.payment.paymentReference);",
+                "  pm.environment.set('tamperGatewayOrderId', json.payment.gatewayOrderId);",
+                "});"
+              ],
+              "type": "text/javascript"
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{tamperIdemKey}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"orderReference\":\"{{tamperOrderId}}\",\"amount\":1.00,\"status\":\"SUCCESS\"}" },
+            "url": "{{baseUrl}}/api/v1/payments/initiate"
           }
         },
         {
@@ -310,7 +344,7 @@
               { "key": "Authorization", "value": "Bearer {{accessToken}}" },
               { "key": "Content-Type", "value": "application/json" }
             ],
-            "body": { "mode": "raw", "raw": "{\"paymentReference\":\"{{paymentId}}\",\"gatewayOrderId\":\"{{gatewayOrderId}}\",\"status\":\"SUCCESS\",\"gatewaySignature\":\"\"}" },
+            "body": { "mode": "raw", "raw": "{\"paymentReference\":\"{{tamperPaymentId}}\",\"gatewayOrderId\":\"{{tamperGatewayOrderId}}\",\"status\":\"SUCCESS\",\"gatewaySignature\":\"\"}" },
             "url": "{{baseUrl}}/api/v1/payments/verify"
           }
         }

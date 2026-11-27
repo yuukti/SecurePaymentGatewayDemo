@@ -43,7 +43,7 @@ else
 fi
 
 echo "[DOCKER] Building and starting containers (mode=${MODE})..."
-docker compose "${COMPOSE_FILES[@]}" "${PROFILE_ARGS[@]}" up -d --build
+docker compose "${COMPOSE_FILES[@]}" ${PROFILE_ARGS[@]+"${PROFILE_ARGS[@]}"} up -d --build
 
 echo "[WAIT] Checking service health..."
 docker compose "${COMPOSE_FILES[@]}" ps

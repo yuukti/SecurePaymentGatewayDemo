@@ -79,7 +79,7 @@ flowchart TB
 ## Quick Start (Docker + HTTPS TLS 1.3)
 
 ### Prerequisites
-- Docker Engine 24+ / Docker Desktop with Compose v2 (`docker compose version`)
+- Docker Engine 24+ / Docker Desktop **or lightweight Colima on macOS** (`brew install colima docker docker-compose && colima start --cpu 4 --memory 4`) with Compose v2
 - OpenSSL 3+ (optional `mkcert` recommended for locally-trusted TLS certificates)
 
 ### Start the Full Stack

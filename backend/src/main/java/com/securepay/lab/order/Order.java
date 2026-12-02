@@ -37,6 +37,21 @@ public class Order {
     @Column(nullable = false, length = 32)
     private String status = "CREATED";
 
+    @Column(name = "external_client_id", length = 64)
+    private String externalClientId;
+
+    @Column(name = "consumer_account_number", length = 20)
+    private String consumerAccountNumber;
+
+    @Column(name = "discom_code", length = 16)
+    private String discomCode;
+
+    @Column(name = "meter_type", length = 16)
+    private String meterType;
+
+    @Column(name = "tax_breakdown_json", columnDefinition = "TEXT")
+    private String taxBreakdownJson;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -76,6 +91,16 @@ public class Order {
     public void setCurrency(String currency) { this.currency = currency; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public String getExternalClientId() { return externalClientId; }
+    public void setExternalClientId(String externalClientId) { this.externalClientId = externalClientId; }
+    public String getConsumerAccountNumber() { return consumerAccountNumber; }
+    public void setConsumerAccountNumber(String consumerAccountNumber) { this.consumerAccountNumber = consumerAccountNumber; }
+    public String getDiscomCode() { return discomCode; }
+    public void setDiscomCode(String discomCode) { this.discomCode = discomCode; }
+    public String getMeterType() { return meterType; }
+    public void setMeterType(String meterType) { this.meterType = meterType; }
+    public String getTaxBreakdownJson() { return taxBreakdownJson; }
+    public void setTaxBreakdownJson(String taxBreakdownJson) { this.taxBreakdownJson = taxBreakdownJson; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public List<OrderItem> getItems() { return items; }

@@ -56,7 +56,36 @@ Active ONLY when started locally with `LAB_VULNERABLE_MODE=true` (non-prod profi
 
 ---
 
-## 5. Quick Copy-Paste API Test Commands (`curl`)
+## 5. Seeded UPPCL Electricity Consumers (125 Consumers Across All 5 DISCOMs)
+
+Flyway `V3__uppcl_and_webhooks.sql` + `UppclDataInitializer` automatically seed **125 synthetic electricity consumers** (**25 per DISCOM**: **10 Postpaid** + **15 Prepaid**):
+
+| DISCOM Code | Full Name | Account Number Range | Postpaid Accounts (10) | Prepaid Accounts (15) | Sample Divisions |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`DVVNL`** | Dakshinanchal Vidyut Vitran Nigam Ltd | `1100000001` – `1100000025` | `1100000001` – `1100000010` | `1100000011` – `1100000025` | EUDD-I Agra, EDD Mathura, EDD Aligarh, EDD Jhansi, EDD Firozabad |
+| **`MVVNL`** | Madhyanchal Vidyut Vitran Nigam Ltd | `2200000001` – `2200000025` | `2200000001` – `2200000010` | `2200000011` – `2200000025` | EUDD-I Lucknow, EUDD-II Gomti Nagar, EDD Bareilly, EDD Ayodhya, EDD Sitapur |
+| **`PVVNL`** | Paschimanchal Vidyut Vitran Nigam Ltd | `3300000001` – `3300000025` | `3300000001` – `3300000010` | `3300000011` – `3300000025` | EUDD-I Noida, EUDD Ghaziabad, EUDD Meerut, EDD Saharanpur, EDD Moradabad |
+| **`PUVVNL`** | Purvanchal Vidyut Vitran Nigam Ltd | `4400000001` – `4400000025` | `4400000001` – `4400000010` | `4400000011` – `4400000025` | EDD-I Prayagraj, EUDD Varanasi, EUDD Gorakhpur, EDD Azamgarh, EDD Mirzapur |
+| **`KESCO`** | Kanpur Electricity Supply Company Ltd | `5500000001` – `5500000025` | `5500000001` – `5500000010` | `5500000011` – `5500000025` | KESCO Civil Lines, Swaroop Nagar, Kidwai Nagar, Govind Nagar, Kalyanpur |
+
+### Registered External Webhook Clients (`integration_clients`)
+| Client ID | Integration Type | Demo HMAC Secret (Dev Only) | Live Portal / Callback URL |
+| :--- | :--- | :--- | :--- |
+| **`UPPCL-ANGULAR-PORTAL`** | Angular 19 + Node BFF | `DemoSecret_AngularPortal_HMAC_2026!` | `https://localhost/angular-portal/` (Callback: `/angular-portal/bff/callback`) |
+| **`UPPCL-PHP-PORTAL`** | PHP 8.3 Server-to-Server | `DemoSecret_PhpPortal_HMAC_2026!` | `https://localhost/php-portal/` (Callback: `/php-portal/webhook-receiver.php`) |
+| **`UPPCL-MOBILE-APP`** | Mobile App Backend | `DemoSecret_MobileApp_HMAC_2026!` | API / Postman / cURL integration |
+
+### Configurable Multi-Tax Defaults (`tax_configurations`)
+Admins can toggle, edit, or create unlimited percentage or flat INR tax/levy rules at `/api/v1/taxes` or inside **UPPCL, Webhooks & Taxes -> Configurable Multi-Tax Engine**:
+- `ELECTRICITY_TARIFF_GST` — 0.00% (`ALL_UTILITY`, active)
+- `UP_ELECTRICITY_DUTY` — 5.00% (`POSTPAID_BILL`, inactive by default — toggle ON to test!)
+- `GREEN_ENERGY_CESS` — ₹15.00 flat (`ALL_UTILITY`, inactive by default)
+- `DIGITAL_CONVENIENCE_FEE` — ₹10.00 flat (`ALL_UTILITY`, inactive by default)
+- `GST_SERVICE_18` — 18.00% (`SERVICE_ORDER`, active)
+
+---
+
+## 6. Quick Copy-Paste API Test Commands (`curl`)
 
 ```bash
 # 1. Login as Customer (CUST-1001)

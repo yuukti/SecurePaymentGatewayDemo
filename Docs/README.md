@@ -26,6 +26,9 @@ Welcome to the central visual architecture, diagrams, and dummy test data refere
 6. **[DPDP Privacy & DevSecOps CI/CD Diagrams](diagrams/dpdp-and-devsecops-flows.md)**
    - India DPDP Act 2023 Data Erasure Workflow with Statutory Financial Retention Hold
    - GitHub Actions DevSecOps & VAPT Security Gate Pipeline
+7. **[External Partner Webhooks (Angular, PHP, Mobile), UPPCL 5-DISCOMs & Multi-Tax Diagrams](diagrams/uppcl-webhooks-and-tax-flows.md)**
+   - External Angular 19 BFF, PHP 8.3 Server & Mobile App Integration Architecture
+   - Signed Inbound Order/Payment Webhook & Outbound HMAC Callback Sequence
 
 ## Dummy Users & Synthetic Test Data
 - **[Dummy Users, Seeded Products & Synthetic Test Data Reference](dummy-users-and-test-data.md)**

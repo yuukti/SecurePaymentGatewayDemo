@@ -30,6 +30,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
 import ShieldIcon from '@mui/icons-material/Shield';
+import WebhookIcon from '@mui/icons-material/Webhook';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../auth/AuthContext';
@@ -50,6 +51,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Products & Pricing', path: '/products', icon: <Inventory2Icon /> },
   { label: 'Orders', path: '/orders', icon: <ReceiptLongIcon /> },
   { label: 'Payments', path: '/payments', icon: <PaymentsIcon /> },
+  { label: 'UPPCL, Webhooks & Taxes', path: '/integrations', icon: <WebhookIcon /> },
   { label: 'Security Attack & Defense Lab', path: '/security-lab', icon: <SecurityIcon /> },
   { label: 'DPDP & Privacy', path: '/dpdp', icon: <PrivacyTipIcon /> },
   { label: 'Audit Logs', path: '/audit', icon: <PolicyIcon /> },

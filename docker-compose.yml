@@ -104,6 +104,60 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  angular-portal:
+    build:
+      context: ./external-apps/angular-uppcl-portal
+      dockerfile: Dockerfile
+    container_name: securepay-angular-portal
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      SECUREPAY_API_URL: http://backend:8080
+      WEBHOOK_CLIENT_ID: UPPCL-ANGULAR-PORTAL
+      WEBHOOK_CLIENT_SECRET: DemoSecret_AngularPortal_HMAC_2026!
+    networks:
+      - securepay-internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4200/healthz | grep -q ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  php-portal:
+    build:
+      context: ./external-apps/php-uppcl-portal
+      dockerfile: Dockerfile
+    container_name: securepay-php-portal
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      SECUREPAY_API_URL: http://backend:8080
+      WEBHOOK_CLIENT_ID: UPPCL-PHP-PORTAL
+      WEBHOOK_CLIENT_SECRET: DemoSecret_PhpPortal_HMAC_2026!
+    networks:
+      - securepay-internal
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1/healthz.php | grep -q ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
   nginx:
     image: nginx:1.27.4-alpine
     container_name: securepay-nginx
@@ -112,6 +166,10 @@ services:
       backend:
         condition: service_healthy
       frontend:
+        condition: service_healthy
+      angular-portal:
+        condition: service_healthy
+      php-portal:
         condition: service_healthy
     ports:
       - "80:80"

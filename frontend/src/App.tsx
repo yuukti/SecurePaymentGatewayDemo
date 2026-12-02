@@ -9,6 +9,7 @@ import { CustomersPage } from './pages/CustomersPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { OrdersPage } from './pages/OrdersPage';
 import { PaymentsPage } from './pages/PaymentsPage';
+import { IntegrationsAndTaxPage } from './pages/IntegrationsAndTaxPage';
 import { SecurityLabPage } from './pages/SecurityLabPage';
 import { DpdpPage } from './pages/DpdpPage';
 import { AuditLogsPage } from './pages/AuditLogsPage';
@@ -45,6 +46,7 @@ export const App: React.FC = () => {
           <Route path="/products" element={<ProtectedRoute title="Products & Pricing"><ProductsPage /></ProtectedRoute>} />
           <Route path="/orders" element={<ProtectedRoute title="Order Management"><OrdersPage /></ProtectedRoute>} />
           <Route path="/payments" element={<ProtectedRoute title="Payment Management"><PaymentsPage /></ProtectedRoute>} />
+          <Route path="/integrations" element={<ProtectedRoute title="UPPCL Consumers, External Webhooks & Configurable Taxes"><IntegrationsAndTaxPage /></ProtectedRoute>} />
           <Route path="/security-lab" element={<ProtectedRoute title="Security Attack & Defense Lab"><SecurityLabPage /></ProtectedRoute>} />
           <Route path="/dpdp" element={<ProtectedRoute title="Data Privacy & Consent Management (DPDP)"><DpdpPage /></ProtectedRoute>} />
           <Route path="/audit" element={<ProtectedRoute title="Audit Logs & Security Events"><AuditLogsPage /></ProtectedRoute>} />

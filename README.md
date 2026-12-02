@@ -109,7 +109,9 @@ flowchart TB
 ### Service Endpoints
 | Service | URL | Notes |
 | :--- | :--- | :--- |
-| **React Web Application** | `https://localhost` | Served over TLS 1.3 via Nginx |
+| **React Security & Admin Console** | `https://localhost` | Served over TLS 1.3 via Nginx |
+| **External Angular 19 UPPCL Portal** | `https://localhost/angular-portal/` | External Angular 19 SPA + Node BFF HMAC Signer & Callback Receiver |
+| **External PHP 8.3 UPPCL Portal** | `https://localhost/php-portal/` | External PHP 8.3 Server-to-Server HMAC Signer & `webhook-receiver.php` |
 | **Swagger UI (OpenAPI 3)** | `https://localhost/swagger-ui/index.html` | Bearer JWT Authorize button enabled in dev |
 | **OpenAPI 3 JSON** | `https://localhost/v3/api-docs` | Machine-readable schema |
 | **Health Probe** | `https://localhost/actuator/health` | Only `/actuator/health` exposed publicly |

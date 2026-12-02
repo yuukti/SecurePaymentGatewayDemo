@@ -61,7 +61,8 @@ public class SecurityConfig {
         CorsConfiguration cfg = new CorsConfiguration();
         cfg.setAllowedOrigins(properties.security().corsAllowedOrigins());
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key", "X-Correlation-ID", "X-XSRF-TOKEN", "X-Webhook-Signature"));
+        cfg.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key", "X-Correlation-ID",
+                "X-XSRF-TOKEN", "X-Webhook-Signature", "X-Client-Id", "X-Timestamp"));
         cfg.setExposedHeaders(List.of("X-Correlation-ID", "X-Request-ID", "X-RateLimit-Limit", "X-RateLimit-Remaining"));
         cfg.setAllowCredentials(true);
         cfg.setMaxAge(3600L);
@@ -88,6 +89,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/forgot-password").permitAll()
                 .requestMatchers("/api/v1/payments/webhook/**").permitAll()
+                .requestMatchers("/api/v1/integrations/uppcl/**").permitAll()
+                .requestMatchers("/api/v1/integrations/webhooks/**").permitAll()
+                .requestMatchers("/api/v1/taxes/active", "/api/v1/taxes/preview").permitAll()
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/prometheus").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/api/lab-vulnerable/**").permitAll()
